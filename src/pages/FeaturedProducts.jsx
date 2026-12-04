@@ -50,7 +50,8 @@ export const FeaturedProducts = ({ onNavigate }) => {
       <Header
         onTrackClick={() => openModal('track')}
         onQuoteClick={() => openModal('quote')}
-        currentRoute="products"
+        currentRoute="featured-products"
+        bgTheme="light"
         onNavigate={onNavigate}
       />
 
@@ -94,7 +95,7 @@ export const FeaturedProducts = ({ onNavigate }) => {
         {/* Main Page Heading */}
         <h1
           style={{
-            fontSize: 'clamp(32px, 3.5vw, 52px)',
+            fontSize: 'clamp(24px, 2.6vw, 34px)',
             fontWeight: '900',
             color: '#1E293B',
             textAlign: 'center',

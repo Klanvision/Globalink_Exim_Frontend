@@ -586,6 +586,10 @@ export const InteractiveLogisticsHub = ({
                 </h2>
               </div>
               <span
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onNavigate) onNavigate('portal-login');
+                }}
                 style={{
                   fontSize: '8.5px',
                   fontWeight: '700',
@@ -601,10 +605,19 @@ export const InteractiveLogisticsHub = ({
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
                   lineHeight: 1,
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
                 }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(251, 146, 60, 0.25)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(251, 146, 60, 0.12)';
+                }}
+                title="View Portal Logins"
               >
                 <span style={{ width: '3.5px', height: '3.5px', borderRadius: '50%', background: '#F97316', flexShrink: 0 }} />
-                Portal Access
+                + Portal Access
               </span>
             </div>
 
@@ -626,7 +639,7 @@ export const InteractiveLogisticsHub = ({
                 whileHover={{ scale: 1.04, y: -2, boxShadow: '0 8px 24px rgba(249, 115, 22, 0.35)' }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => {
-                  if (onNavigate) onNavigate('client-access');
+                  if (onNavigate) onNavigate('portal-login');
                 }}
                 style={{
                   background: 'linear-gradient(135deg, #FF8C00 0%, #FF7A00 50%, #F57C00 100%)',

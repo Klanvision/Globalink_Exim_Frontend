@@ -390,7 +390,7 @@ export const CorporateTrackingEnterpriseSection = ({ onContactSupport }) => {
         </span>
         <h2
           style={{
-            fontSize: '34px',
+            fontSize: 'clamp(21px, 2.1vw, 28px)',
             fontWeight: '800',
             color: '#0A1E3F',
             lineHeight: '1.2',
@@ -828,7 +828,7 @@ export const CorporateTrackingEnterpriseSection = ({ onContactSupport }) => {
           </div>
         </div>
 
-        {/* Right Column: Need Assistance? (Seamless Corporate Hero Banner with customer support.png) */}
+        {/* Right Column: Need Assistance? (Clean Solid White Text Background - No blur / No glassmorphism) */}
         <div
           style={{
             borderRadius: '16px',
@@ -844,36 +844,22 @@ export const CorporateTrackingEnterpriseSection = ({ onContactSupport }) => {
             boxSizing: 'border-box',
           }}
         >
-          {/* Right-side Support Specialist Image with Smooth Gradient Alpha Mask (ZERO hard vertical line) */}
+          {/* Right-side Support Specialist Image cleanly framed on the right */}
           <div
             style={{
               position: 'absolute',
               right: 0,
               top: 0,
               bottom: 0,
-              width: '75%',
+              width: '45%',
               backgroundImage: `url(${customerSupportImg})`,
               backgroundSize: 'cover',
               backgroundPosition: 'right center',
               backgroundRepeat: 'no-repeat',
-              maskImage:
-                'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 12%, rgba(0,0,0,0.7) 35%, rgba(0,0,0,1) 55%, rgba(0,0,0,1) 100%)',
-              WebkitMaskImage:
-                'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.15) 12%, rgba(0,0,0,0.7) 35%, rgba(0,0,0,1) 55%, rgba(0,0,0,1) 100%)',
+              maskImage: 'linear-gradient(to right, transparent 0%, black 18%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 18%)',
               pointerEvents: 'none',
               zIndex: 1,
-            }}
-          />
-
-          {/* Left-side Soft Feather Gradient Overlay: Seamlessly dissolves image into pure white */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, rgba(255, 255, 255, 0.85) 44%, rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0) 74%)',
-              pointerEvents: 'none',
-              zIndex: 2,
             }}
           />
 

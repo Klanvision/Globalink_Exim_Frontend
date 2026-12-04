@@ -119,10 +119,10 @@ export const CorporateTrackingHero = ({ onNavigate }) => {
         {/* Heading */}
         <h1
           style={{
-            fontSize: 'clamp(32px, 3.4vw, 44px)',
+            fontSize: 'clamp(24px, 2.5vw, 34px)',
             fontWeight: '900',
             color: '#0A1E3F',
-            lineHeight: '1.12',
+            lineHeight: '1.14',
             letterSpacing: '-0.5px',
             margin: '0 0 6px 0',
             fontFamily: 'var(--font-heading, "Inter", sans-serif)',
@@ -135,7 +135,7 @@ export const CorporateTrackingHero = ({ onNavigate }) => {
         {/* Subtitle */}
         <p
           style={{
-            fontSize: 'clamp(14.5px, 1.4vw, 16px)',
+            fontSize: 'clamp(13.5px, 1.1vw, 15px)',
             color: '#1E293B',
             margin: 0,
             fontWeight: '600',

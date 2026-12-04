@@ -55,10 +55,10 @@ export const Hero = ({ onExploreServices, onExploreProducts }) => {
         <h1
           className="hero-heading"
           style={{
-            fontSize: '52px',
+            fontSize: 'clamp(26px, 3vw, 36px)',
             fontWeight: '900',
-            lineHeight: '1.05',
-            letterSpacing: '-1px',
+            lineHeight: '1.08',
+            letterSpacing: '-0.8px',
             fontFamily: 'var(--font-heading)',
             background: 'linear-gradient(90deg, #FF6B00 0%, #FF8C00 30%, #FFA800 55%, #FFD000 80%, #FFE566 100%)',
             WebkitBackgroundClip: 'text',

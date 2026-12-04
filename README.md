@@ -88,4 +88,39 @@ Enterprise-grade booking interface (`InteractiveLogisticsHub.jsx`) built with Fr
 - **Customer Access:** Fast login portal and account registration.
 - **Quote Engine:** Multimodal freight pricing (Road, Air, Sea, Contract) with port autocomplete, 180° swap, and live rate breakdowns.
 - **Shipment Tracking:** GPS tracking, quick demo lookups, progress meters, and status timelines.
+
+---
+
+## 🔐 KPL Portal Login Selection Page (`PortalLogin.jsx`)
+
+The KPL Portal Login Selection Page provides a unified, enterprise-grade authentication gateway designed specifically for global trade and logistics operations:
+
+### 1. Visual & Layout Hierarchy
+- **Brand Identity:** High-resolution transparent KPL logo centered at the top edge, featuring the signature navy typography, orange swoop, and orbital globe.
+- **Background Layer:** Edge-to-edge non-zooming dotted world map (`KPL_Background_Fitted.png` / `KPL_Background_4K.png`) with subtle orange gradient shipping route overlays.
+- **Main Container:** 680px centered elevated card with 24px rounded corners, `#FFD6B5` border, warm upper-right radial glow, and soft shadow.
+- **Heading:** `"Portal Logins"` flanked by horizontal gradient orange accent lines, followed by the `"Access Your Account"` subheading.
+
+### 2. Six Portal Login Cards (2 Columns × 3 Rows)
+1. **Customer Login:** `Track your shipments, manage orders` (UserRound icon)
+2. **Partner Login:** `Collaborate with us globally` (Handshake icon)
+3. **Agent Login:** `Manage bookings and shipments` (UsersRound icon)
+4. **Employee Portal:** `Access internal systems` (BriefcaseBusiness icon)
+5. **Admin Login:** `Manage portal operations` (Settings icon)
+6. **Vendor Login:** `Partner for growth` (Store icon)
+
+Each card features an orange gradient circular icon container, thin orange vertical separator (`#FF7900`), bold title, multiline description, and an interactive circular arrow button on the right.
+
+### 3. Action Controls & Modals
+- **OR Separator:** Styled horizontal line divider with centered `"OR"` tag.
+- **Secure Login Button:** Gradient pill button (`linear-gradient(135deg, #FF9A35 0%, #FF7900 55%, #FF6500 100%)`) with lock icon and smooth hover elevation.
+- **Forgot Password Flow:** Modal with work email validation and simulated recovery link dispatch.
+- **Need Help Flow:** 24/7 Global Enterprise Help Desk modal with direct phone line, support email, and live chat indicator.
+- **Interactive Authentication Drawer:** Real-time sign-in dialog with email, password visibility toggle, 30-day device remember checkbox, and loader animation.
+
+### 4. Route Mappings
+- Main selection page: `/portal-login`, `/portal-logins`, `/login`
+- Sub-portal routes: `/customer/login`, `/partner/login`, `/agent/login`, `/employee/login`, `/admin/login`, `/vendor/login`
+- Navigation trigger: Home hero section **"Existing Customer → Login"** button (highlighted in green).
+
 - **AI Assistant:** 24/7 interactive logistics co-pilot drawer.

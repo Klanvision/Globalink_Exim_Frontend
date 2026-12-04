@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HeroFeature } from './HeroFeature';
 import { CTAButtons } from './CTAButtons';
@@ -12,6 +12,21 @@ export const HeroBanner = ({
   onQuote,
   onTrack,
 }) => {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Handled autoplay fallback
+        });
+      }
+    }
+  }, []);
+
   return (
     <section
       style={{
@@ -25,49 +40,65 @@ export const HeroBanner = ({
         background: '#020816',
       }}
     >
-      {/* ── Image area with gradient + text overlay ── */}
-      <div style={{ position: 'relative', minHeight: '560px', lineHeight: '0', fontSize: '0' }}>
-        {/* Full-width Banner Image */}
-        <img
-          src="/hero-section-banner-v2.png"
-          alt="GlobalLink Exim – Bridging Global Trade"
-          style={{
-            width: '100%',
-            minHeight: '560px',
-            height: 'auto',
-            display: 'block',
-            objectFit: 'cover',
-            objectPosition: 'center center',
-            transform: 'translateZ(0)',
-            willChange: 'transform',
-            backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden',
-            imageRendering: 'high-quality',
-          }}
-        />
-
-        {/* Left-to-right gradient overlay for text readability */}
-        <div
+      {/* ── Video area with gradient + text overlay ── */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: 'calc(100vh - 80px)',
+          minHeight: '560px',
+          maxHeight: '960px',
+          lineHeight: '0',
+          fontSize: '0',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Full-width and Full-height Background Video */}
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/hero-section-banner-v2.png"
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
             width: '100%',
             height: '100%',
-            background: `linear-gradient(to right,
-              rgba(2, 8, 22, 0.97) 0%,
-              rgba(2, 8, 22, 0.93) 22%,
-              rgba(2, 10, 28, 0.82) 38%,
-              rgba(3, 14, 36, 0.55) 52%,
-              rgba(4, 18, 45, 0.22) 68%,
-              rgba(4, 18, 45, 0.04) 84%,
-              rgba(0, 0, 0, 0) 100%)`,
-            pointerEvents: 'none',
-            zIndex: 1,
+            objectFit: 'cover',
+            objectPosition: 'center center',
+            display: 'block',
           }}
-        />
+        >
+          <source
+            src="/KPL_Global_Logistics_hero_fitted.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="/KPL_Global_Logistics_promotional_3de16a62_1080p.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="/KPL_Global_Logistics_promotional…_3de16a62_1080p.mp4"
+            type="video/mp4"
+          />
+          {/* Fallback Image */}
+          <img
+            src="/hero-section-banner-v2.png"
+            alt="GlobalLink Exim – Bridging Global Trade"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center center',
+            }}
+          />
+        </video>
 
-        {/* Text Content Overlay — left-aligned over the dark gradient */}
+        {/* Text Content Overlay — left-aligned over the video */}
         <div
           style={{
             position: 'absolute',
@@ -88,15 +119,19 @@ export const HeroBanner = ({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            style={{ maxWidth: '840px', width: '100%' }}
+            style={{
+              maxWidth: '840px',
+              width: '100%',
+              filter: 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7))',
+            }}
           >
             {/* Main Brand Name — orange-to-yellow gradient, bold */}
             <h1
               className="hero-heading"
               style={{
-                fontSize: 'clamp(34px, 4vw, 56px)',
+                fontSize: 'clamp(24px, 2.6vw, 34px)',
                 fontWeight: '900',
-                lineHeight: '1.1',
+                lineHeight: '1.14',
                 letterSpacing: '-0.5px',
                 fontFamily: 'var(--font-heading)',
                 background: 'linear-gradient(90deg, #FF6B00 0%, #FF8C00 28%, #FFA800 52%, #FFD000 78%, #FFE566 100%)',
@@ -107,10 +142,10 @@ export const HeroBanner = ({
                 display: 'block',
               }}
             >
-              <span style={{ display: 'block', fontSize: 'clamp(30px, 3vw, 48px)', fontWeight: '900', letterSpacing: '-0.4px', whiteSpace: 'nowrap' }}>
+              <span style={{ display: 'block', fontSize: 'clamp(22px, 2.4vw, 32px)', fontWeight: '900', letterSpacing: '-0.4px', whiteSpace: 'nowrap' }}>
                 Connecting Markets
               </span>
-              <span style={{ display: 'block', fontSize: 'clamp(18px, 1.8vw, 26px)', fontWeight: '700', letterSpacing: '-0.1px', opacity: 0.88 }}>
+              <span style={{ display: 'block', fontSize: 'clamp(13.5px, 1.1vw, 16px)', fontWeight: '700', letterSpacing: '-0.1px', opacity: 0.88 }}>
                 Delivering Global Trade with Trust.
               </span>
             </h1>

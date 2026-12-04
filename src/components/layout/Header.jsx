@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Logo } from './Logo';
-import { Search, ChevronDown, Menu, X, ArrowRight, ExternalLink, Globe, User, LogIn, Lock, MapPin, Briefcase, ArrowUpRight, ArrowDownLeft, Truck, Settings, Building, Ship, Package, Plane, Calendar, Shield, Route, ChevronRight, FileText, Handshake, Warehouse, Cpu, Layers, Snowflake, ShoppingBag, Network, HardHat, Leaf, Shirt, Store, FlaskConical, Car, Laptop, HeartPulse, Apple, Users, Megaphone, BarChart2, Star, Award, GraduationCap, TrendingUp, PieChart, GitBranch, Box, Coffee, Factory, Headphones } from 'lucide-react';
+import { Search, ChevronDown, Menu, X, ArrowRight, ExternalLink, Globe, User, UserRound, LogIn, Lock, MapPin, Briefcase, ArrowUpRight, ArrowDownLeft, Truck, Settings, Building, Ship, Package, Plane, Calendar, Shield, Route, ChevronRight, FileText, Handshake, Warehouse, Cpu, Layers, Snowflake, ShoppingBag, Network, HardHat, Leaf, Shirt, Store, FlaskConical, Car, Laptop, HeartPulse, Apple, Users, Megaphone, BarChart2, Star, Award, GraduationCap, TrendingUp, PieChart, GitBranch, Box, Coffee, Factory, Headphones } from 'lucide-react';
 import kplLogo from '../../../Images/KPL_Logo.png';
+import { AgentNetworkIcon } from '../common/AgentNetworkIcon';
+import { VendorStoreIcon } from '../common/VendorStoreIcon';
+import { EmployeeBadgeIcon } from '../common/EmployeeBadgeIcon';
 
 const LuxuryLoginIcon = ({ size = 26, color = 'currentColor' }) => (
   <svg
@@ -28,7 +31,7 @@ const LuxuryLoginIcon = ({ size = 26, color = 'currentColor' }) => (
   </svg>
 );
 
-export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNavigate }) => {
+export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNavigate, bgTheme = 'auto' }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const [portalDropdownOpen, setPortalDropdownOpen] = useState(false);
@@ -44,6 +47,17 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Determine route and contrast theme:
+  // - Dark background (true): transparent glass bar, white text (#FFFFFF), golden active/hover (#FFE082)
+  // - Light background (false): clean white bar, dark slate text (#1E293B), warm orange active/hover (#D97706)
+  const activeRoute = currentRoute || (typeof window !== 'undefined' ? (window.location.pathname.replace(/^\/+|\/+$/g, '') || 'home') : 'home');
+  const isHomePage = activeRoute === 'home' || activeRoute === '' || activeRoute === 'index.html';
+  const isDarkBg = bgTheme === 'dark'
+    ? true
+    : bgTheme === 'light'
+    ? false
+    : (isHomePage && !isScrolled);
 
   // Click-outside: close Portal Logins dropdown
   const portalDropdownRef = useRef(null);
@@ -105,6 +119,9 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
       route: 'about',
       hasDropdown: true,
       subItems: [
+        { label: 'About KPL (Who We Are)', route: 'about' },
+        { label: 'Our Vision', route: 'our-vision' },
+        { label: 'Our Mission', route: 'our-mission' },
         { label: 'How Global Link Works', route: 'how-it-works' },
         { label: 'Why Businesses Choose Us', route: 'why-choose-us' },
         { label: 'Trusted Businesses Worldwide', route: 'trusted-businesses' },
@@ -117,62 +134,90 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
     setOpenDropdown(null);
     setPortalDropdownOpen(false);
     setSec1PortalDropdownOpen(false);
-    if (onNavigate) {
-      if (route === 'network' || route === 'global-network') {
-        onNavigate('network');
-      } else if (route === 'why-choose-us' || route === 'advantages') {
-        onNavigate('why-choose-us');
-      } else if (route === 'trusted-businesses' || route === 'testimonials') {
-        onNavigate('trusted-businesses');
-      } else if (route === 'business-global' || route === 'cta') {
-        onNavigate('business-global');
-      } else if (route === 'customs-compliance' || route === 'compliance') {
-        onNavigate('customs-compliance');
-      } else if (route === 'track-shipment' || route === 'track-cargo' || route === 'tracking' || route === 'warehousing') {
-        onNavigate('track-shipment');
-      } else if (route === 'buyers' || route === 'global-buyers') {
-        onNavigate('buyers');
-      } else if (route === 'how-it-works' || route === 'about') {
-        onNavigate('how-it-works');
-      } else if (route === 'quality' || route === 'quality-assurance') {
-        onNavigate('quality');
-      } else if (route === 'resources' || route === 'documentation') {
-        onNavigate('documentation');
-      } else if (route === 'procurement') {
-        onNavigate('procurement');
-      } else if (route === 'products' || route === 'portfolio') {
-        onNavigate('products');
-      } else if (route === 'freight') {
-        onNavigate('freight');
-      } else if (route === 'services' || route === 'services-overview') {
-        onNavigate('services');
-      } else if (
-        route === 'client-access' ||
-        route === 'strategic-partners' ||
-        route === 'global-export' ||
-        route === 'global-import' ||
-        route === 'supplier-network' ||
-        route === 'logistics-operations' ||
-        route === 'enterprise-employee' ||
-        route === 'careers'
-      ) {
-        onNavigate(route);
-      } else {
-        onNavigate('home');
-      }
-    }
+    if (!onNavigate) return;
+
+    // Normalizing known section and portal aliases
+    const routeAliases = {
+      'global-network': 'network',
+      'advantages': 'why-choose-us',
+      'testimonials': 'trusted-businesses',
+      'cta': 'business-global',
+      'compliance': 'customs-compliance',
+      'tracking': 'track-shipment',
+      'track-cargo': 'track-shipment',
+      'warehousing': 'track-shipment',
+      'global-buyers': 'buyers',
+      'about': 'about',
+      'about-us': 'about',
+      'our-company': 'about',
+      'our-vision': 'our-vision',
+      'vision': 'our-vision',
+      'about-us/our-vision': 'our-vision',
+      'our-mission': 'our-mission',
+      'mission': 'our-mission',
+      'about-us/our-mission': 'our-mission',
+      'quality-assurance': 'quality',
+      'resources': 'documentation',
+      'portfolio': 'products',
+      'services-overview': 'services',
+      'client-access': 'customer-login',
+      'customer-access': 'customer-login',
+      'portals': 'portal-login',
+      'portals-login': 'portal-login',
+      'portal-logins': 'portal-login',
+      'agent': 'agent-login',
+      'freight-agent': 'agent-login',
+      'vendor': 'vendor-login',
+      'supplier-network': 'vendor-login',
+      'supplier-vendor': 'vendor-login',
+      'employee': 'employee-login',
+      'enterprise-employee': 'employee-login',
+      'unified-portal': 'unified-digital-portal',
+      'digital-portal': 'unified-digital-portal',
+      'kpl-ecommerce-logistics': 'ecommerce-logistics',
+      'ecommerce-logistics': 'ecommerce-logistics',
+      'ecommerce': 'ecommerce-logistics',
+      'e-commerce': 'ecommerce-logistics',
+      'e-commerce-logistics': 'ecommerce-logistics',
+      'contact': 'support',
+      'help': 'support',
+      'support-ticket': 'support',
+      'support': 'support',
+      'register': 'register',
+      'signup': 'register',
+      'create-account': 'register',
+    };
+
+    const targetRoute = routeAliases[route] || route;
+    onNavigate(targetRoute);
   };
 
   const isItemActive = (item) => {
-    if (item.route === 'home' && currentRoute === 'home') return true;
-    if (item.route === 'products' && (currentRoute === 'products' || currentRoute === 'portfolio')) return true;
-    if (item.route === 'buyers' && currentRoute === 'buyers') return true;
-    if (item.route === 'track-shipment' && currentRoute === 'track-shipment') return true;
-    if (item.route === 'freight' && currentRoute === 'freight') return true;
-    if (item.route === 'services' && (currentRoute === 'services' || currentRoute === 'procurement' || currentRoute === 'customs-compliance')) return true;
-    if (item.route === 'about' && (currentRoute === 'how-it-works' || currentRoute === 'why-choose-us' || currentRoute === 'trusted-businesses')) return true;
-    if (item.route === 'careers' && currentRoute === 'careers') return true;
-    return false;
+    if (!activeRoute || activeRoute === 'home') {
+      return item.route === 'home';
+    }
+    if (item.route === 'products' && (activeRoute === 'products' || activeRoute === 'featured-products' || activeRoute === 'portfolio')) {
+      return true;
+    }
+    if (item.route === 'buyers' && (activeRoute === 'buyers' || activeRoute === 'global-buyers')) {
+      return true;
+    }
+    if (item.route === 'freight' && (activeRoute === 'freight' || activeRoute === 'track-shipment' || activeRoute === 'track-cargo' || activeRoute === 'warehousing')) {
+      return true;
+    }
+    if (item.route === 'services' && (activeRoute === 'services' || activeRoute === 'procurement' || activeRoute === 'customs-compliance' || activeRoute === 'compliance' || activeRoute === 'quality' || activeRoute === 'quality-assurance' || activeRoute === 'unified-digital-portal' || activeRoute === 'ecommerce-logistics' || activeRoute === 'kpl-ecommerce-logistics')) {
+      return true;
+    }
+    if (item.route === 'documentation' && (activeRoute === 'documentation' || activeRoute === 'resources' || activeRoute === 'network' || activeRoute === 'global-network')) {
+      return true;
+    }
+    if (item.route === 'about' && (activeRoute === 'how-it-works' || activeRoute === 'why-choose-us' || activeRoute === 'trusted-businesses' || activeRoute === 'about' || activeRoute === 'business-global' || activeRoute === 'cta' || activeRoute === 'our-vision' || activeRoute === 'vision' || activeRoute === 'about-us/our-vision' || activeRoute === 'our-mission' || activeRoute === 'mission' || activeRoute === 'about-us/our-mission')) {
+      return true;
+    }
+    if (item.route === 'careers' && activeRoute === 'careers') {
+      return true;
+    }
+    return item.route === activeRoute;
   };
 
   return (
@@ -200,7 +245,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
             width: '100%',
             height: '76px',
             background: 'linear-gradient(135deg, #FF6F00 0%, #FF8C00 45%, #E65100 100%)',
-            borderBottom: '1px solid rgba(230, 81, 0, 0.4)',
+            borderBottom: 'none',
             boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 18px rgba(255, 111, 0, 0.22)',
             display: 'flex',
             alignItems: 'center',
@@ -237,7 +282,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
           <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
             {/* 1. Register Utility */}
             <button
-              onClick={() => handleNavClick('about')}
+              onClick={() => handleNavClick('register')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -287,7 +332,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                 gap: '7px',
                 fontSize: '13.5px',
                 fontWeight: '600',
-                color: (currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '#FFE082' : '#FFFFFF',
+                color: '#FFFFFF',
                 background: 'none',
                 border: 'none',
                 padding: 0,
@@ -301,21 +346,19 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                 if (icon) icon.style.transform = 'scale(1.18) translateY(-1px)';
               }}
               onMouseLeave={(e) => {
-                if (currentRoute !== 'track-shipment' && currentRoute !== 'track-cargo') {
-                  e.currentTarget.style.color = '#FFFFFF';
-                }
+                e.currentTarget.style.color = '#FFFFFF';
                 const icon = e.currentTarget.querySelector('svg');
                 if (icon) icon.style.transform = 'scale(1) translateY(0)';
               }}
               className="desktop-nav"
             >
-              <MapPin size={22} color={(currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '#FFE082' : 'currentColor'} style={{ transition: 'transform 0.2s ease', flexShrink: 0 }} />
-              <span style={{ borderBottom: (currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '1.5px solid #FFE082' : 'none', paddingBottom: '2px' }}>Track Cargo</span>
+              <MapPin size={22} color="currentColor" style={{ transition: 'transform 0.2s ease', flexShrink: 0 }} />
+              <span>Track Cargo</span>
             </button>
 
             {/* 3. Support Utility */}
             <button
-              onClick={() => handleNavClick('contact')}
+              onClick={() => handleNavClick('support')}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -358,7 +401,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
               className="mobile-menu-btn"
               aria-label="Toggle Navigation"
               style={{
-                color: '#001229',
+                color: '#FFFFFF',
                 padding: '4px',
                 background: 'transparent',
                 border: 'none',
@@ -372,18 +415,19 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
 
         {/* SECTION 2: PRIMARY NAVIGATION BAR */}
         <div
+          className={isDarkBg ? 'header-sec2-dark' : 'header-sec2-light'}
           style={{
             width: '100%',
             height: '50px',
-            background: (currentRoute === 'home' && !isScrolled) 
+            background: isDarkBg 
               ? 'rgba(255, 255, 255, 0.08)' 
               : 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
-            backdropFilter: (currentRoute === 'home' && !isScrolled) ? 'blur(12px)' : 'none',
-            WebkitBackdropFilter: (currentRoute === 'home' && !isScrolled) ? 'blur(12px)' : 'none',
-            borderBottom: (currentRoute === 'home' && !isScrolled)
+            backdropFilter: isDarkBg ? 'blur(12px)' : 'none',
+            WebkitBackdropFilter: isDarkBg ? 'blur(12px)' : 'none',
+            borderBottom: isDarkBg
               ? '1px solid rgba(255, 255, 255, 0.15)'
               : '1px solid #E2E8F0',
-            boxShadow: (currentRoute === 'home' && !isScrolled)
+            boxShadow: isDarkBg
               ? 'none'
               : '0 4px 16px rgba(15, 23, 42, 0.05)',
             display: 'flex',
@@ -392,6 +436,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
             padding: '0 var(--section-horizontal-padding, 132px)',
             boxSizing: 'border-box',
             position: 'relative',
+            transition: 'background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
           }}
         >
           {/* Section 2 Left: Primary Navigation Links */}
@@ -406,7 +451,6 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
           >
             {primaryNavItems.map((item) => {
               const active = isItemActive(item);
-              const isTransparent = currentRoute === 'home' && !isScrolled;
 
               return (
                 <div
@@ -424,7 +468,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                     onClick={(e) => {
                       handleNavClick(item.route);
                     }}
-                    className="nav-link-btn"
+                    className={`nav-link-btn ${isDarkBg ? 'dark-theme-link' : 'light-theme-link'}`}
                     style={{
                       background: 'none',
                       border: 'none',
@@ -436,7 +480,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                       cursor: 'pointer',
                       fontSize: '13px',
                       fontWeight: active ? '700' : '500',
-                      color: isTransparent 
+                      color: isDarkBg 
                         ? (active ? '#FFE082' : '#FFFFFF') 
                         : (active ? '#D97706' : '#1E293B'),
                       fontFamily: 'var(--font-body)',
@@ -448,27 +492,12 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                     {item.hasDropdown && (
                       <ChevronDown
                         size={12}
-                        color={isTransparent 
+                        color={isDarkBg 
                           ? (active ? '#FFE082' : 'rgba(255, 255, 255, 0.7)') 
                           : (active ? '#D97706' : '#64748B')}
                         style={{
                           transform: openDropdown === item.label ? 'rotate(180deg)' : 'none',
                           transition: 'transform 0.18s ease',
-                        }}
-                      />
-                    )}
-
-                    {/* Active Underline Indicator */}
-                    {active && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          height: '3px',
-                          backgroundColor: isTransparent ? '#FFE082' : '#D97706',
-                          borderRadius: '2px 2px 0 0',
                         }}
                       />
                     )}
@@ -784,7 +813,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                               <span>Logistics Management</span>
                             </h4>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                              <button onClick={(e) => { e.stopPropagation(); handleNavClick('services'); }} className="mega-menu-item">
+                              <button onClick={(e) => { e.stopPropagation(); handleNavClick('unified-digital-portal'); }} className="mega-menu-item">
                                 <div className="mega-menu-icon-wrapper fcl-icon" style={{ backgroundColor: 'rgba(0, 150, 136, 0.1)', color: '#009688' }}>
                                   <Cpu size={16} />
                                 </div>
@@ -795,7 +824,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
                                 <ChevronRight size={12} className="mega-menu-arrow" />
                               </button>
 
-                              <button onClick={(e) => { e.stopPropagation(); handleNavClick('services'); }} className="mega-menu-item">
+                              <button onClick={(e) => { e.stopPropagation(); handleNavClick('ecommerce-logistics'); }} className="mega-menu-item">
                                 <div className="mega-menu-icon-wrapper lcl-icon" style={{ backgroundColor: 'rgba(156, 39, 176, 0.1)', color: '#9c27b0' }}>
                                   <ShoppingBag size={16} />
                                 </div>
@@ -1519,7 +1548,7 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
 
                             {/* Option 2: Careers */}
                             <button 
-                              onClick={(e) => { e.stopPropagation(); handleNavClick('why-choose-us'); }}
+                              onClick={(e) => { e.stopPropagation(); handleNavClick('careers'); }}
                               className="mega-menu-item"
                             >
                               <div className="mega-menu-icon-wrapper lcl-icon" style={{ backgroundColor: 'rgba(63, 81, 181, 0.1)', color: '#3f51b5' }}>
@@ -1669,17 +1698,27 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
           {/* Section 2 Right: Nav Tabs */}
           <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
 
-            {/* Portal Logins Dropdown — moved from Section-1 */}
+            {/* Portal Logins Dropdown */}
             <div
               ref={portalDropdownRef}
               style={{ position: 'relative' }}
+              onMouseEnter={() => setSec1PortalDropdownOpen(true)}
+              onMouseLeave={() => setSec1PortalDropdownOpen(false)}
             >
               <button
-                onClick={() => setSec1PortalDropdownOpen(!sec1PortalDropdownOpen)}
+                onClick={() => handleNavClick('portal-login')}
                 className="sec2-quote-btn sec2-portal-match"
+                title="Go to Portal Logins"
               >
                 <span>Portal Logins</span>
-                <div className="arrow-circle-icon">
+                <div
+                  className="arrow-circle-icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSec1PortalDropdownOpen(!sec1PortalDropdownOpen);
+                  }}
+                  title="View portal login options"
+                >
                   <ChevronDown
                     size={12}
                     strokeWidth={2.5}
@@ -1694,47 +1733,81 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
 
               {sec1PortalDropdownOpen && (
                 <div className="sec1-dropdown-menu">
-                  <button onClick={() => handleNavClick('client-access')} className="sec1-dropdown-item">
-                    <User size={15} className="item-icon" />
-                    <span>Customer Access Portal</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                  <button
+                    onClick={() => handleNavClick('portal-login')}
+                    className="sec1-dropdown-item"
+                    style={{ fontWeight: '800', color: '#FF7900', borderBottom: '1px solid #FED7AA', marginBottom: '2px', paddingBottom: '9px' }}
+                  >
+                    <div className="item-icon">
+                      <Lock size={15} strokeWidth={2.4} color="#FF7900" />
+                    </div>
+                    <span>Portal Logins</span>
+                    <ArrowRight size={13} className="redirect-arrow" color="#FF7900" />
+                  </button>
+                  <button onClick={() => handleNavClick('customer-login')} className="sec1-dropdown-item">
+                    <div className="item-icon">
+                      <UserRound size={16} strokeWidth={2.2} />
+                    </div>
+                    <span>Customer Access Login</span>
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                   <button onClick={() => handleNavClick('strategic-partners')} className="sec1-dropdown-item">
-                    <Briefcase size={15} className="item-icon" />
+                    <div className="item-icon">
+                      <Handshake size={16} strokeWidth={2.0} />
+                    </div>
                     <span>Strategic Partners Login</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
-                  <button onClick={() => handleNavClick('global-export')} className="sec1-dropdown-item">
-                    <ArrowUpRight size={15} className="item-icon" />
-                    <span>Global Export Portal</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                  <button onClick={() => handleNavClick('agent-login')} className="sec1-dropdown-item">
+                    <div className="item-icon">
+                      <AgentNetworkIcon size={17} strokeWidth={1.9} color="currentColor" />
+                    </div>
+                    <span>Agent Login</span>
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                   <button onClick={() => handleNavClick('global-import')} className="sec1-dropdown-item">
-                    <ArrowDownLeft size={15} className="item-icon" />
+                    <div className="item-icon">
+                      <Ship size={16} strokeWidth={2.0} />
+                    </div>
                     <span>Global Import Portal</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                   <button onClick={() => handleNavClick('supplier-network')} className="sec1-dropdown-item">
-                    <Truck size={15} className="item-icon" />
+                    <div className="item-icon">
+                      <VendorStoreIcon size={17} strokeWidth={1.9} color="currentColor" />
+                    </div>
                     <span>Supplier & Vendor Network</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                   <button onClick={() => handleNavClick('logistics-operations')} className="sec1-dropdown-item">
-                    <Settings size={15} className="item-icon" />
+                    <div className="item-icon">
+                      <Truck size={16} strokeWidth={2.0} />
+                    </div>
                     <span>Logistics Operations</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                   <button onClick={() => handleNavClick('enterprise-employee')} className="sec1-dropdown-item">
-                    <Building size={15} className="item-icon" />
+                    <div className="item-icon">
+                      <EmployeeBadgeIcon size={17} strokeWidth={1.9} color="currentColor" />
+                    </div>
                     <span>Enterprise Employee Portal</span>
-                    <ArrowRight size={14} className="redirect-arrow" />
+                    <ArrowRight size={13} className="redirect-arrow" />
                   </button>
                 </div>
               )}
             </div>
 
             {/* Get a Quote */}
-            <button onClick={onQuoteClick} className="sec2-quote-btn">
+            <button
+              onClick={() => {
+                if (onNavigate) {
+                  onNavigate('get-a-quote');
+                } else if (onQuoteClick) {
+                  onQuoteClick();
+                }
+              }}
+              className="sec2-quote-btn"
+            >
               <span>Get a Quote</span>
               <div className="arrow-circle-icon">
                 <ArrowRight size={12} strokeWidth={2.5} color="currentColor" />
@@ -1848,15 +1921,41 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
             >
               <button
                 onClick={() => {
-                  handleNavClick('track-shipment');
+                  handleNavClick('portal-login');
                   setMobileMenuOpen(false);
                 }}
                 style={{
                   height: '36px',
                   borderRadius: '6px',
-                  background: (currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '#FEF3C7' : '#F1F5F9',
-                  border: (currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '1px solid #FDE68A' : '1px solid #CBD5E1',
-                  color: (currentRoute === 'track-shipment' || currentRoute === 'track-cargo') ? '#D97706' : '#0F172A',
+                  background: 'linear-gradient(135deg, #FF9A35 0%, #FF7900 100%)',
+                  color: '#FFFFFF',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-body)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  boxShadow: '0 2px 8px rgba(255, 121, 0, 0.25)',
+                }}
+              >
+                <Lock size={14} />
+                <span>Portal Logins</span>
+              </button>
+              <button
+                onClick={() => {
+                  if (onTrackClick) onTrackClick();
+                  else handleNavClick('track-shipment');
+                  setMobileMenuOpen(false);
+                }}
+                style={{
+                  height: '36px',
+                  borderRadius: '6px',
+                  background: '#F1F5F9',
+                  border: '1px solid #CBD5E1',
+                  color: '#0F172A',
                   fontSize: '12px',
                   fontWeight: '700',
                   cursor: 'pointer',
@@ -1867,7 +1966,11 @@ export const Header = ({ onTrackClick, onQuoteClick, currentRoute = 'home', onNa
               </button>
               <button
                 onClick={() => {
-                  onQuoteClick();
+                  if (onNavigate) {
+                    onNavigate('get-a-quote');
+                  } else if (onQuoteClick) {
+                    onQuoteClick();
+                  }
                   setMobileMenuOpen(false);
                 }}
                 style={{

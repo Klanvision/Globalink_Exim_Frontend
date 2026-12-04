@@ -88,6 +88,7 @@ export const TrackShipment = ({ onNavigate }) => {
         onTrackClick={() => onNavigate && onNavigate('track-shipment')}
         onQuoteClick={() => setQuoteModalOpen(true)}
         currentRoute="track-shipment"
+        bgTheme="light"
         onNavigate={onNavigate}
       />
 

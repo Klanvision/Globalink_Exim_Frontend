@@ -3,7 +3,7 @@ import { BusinessGlobalCtaButtons } from './BusinessGlobalCtaButtons';
 import { Globe2, ShieldCheck, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export const BusinessGlobalCTA = ({ onQuoteClick, onTradeClick, onPartnerClick, loading = false }) => {
+export const BusinessGlobalCTA = ({ onQuoteClick, onTradeClick, onPartnerClick, loading = false, style = {} }) => {
   if (loading) {
     return (
       <div
@@ -44,6 +44,7 @@ export const BusinessGlobalCTA = ({ onQuoteClick, onTradeClick, onPartnerClick, 
         boxShadow: '0 10px 36px rgba(255, 111, 0, 0.08)',
         margin: '0 0 28px 0',
         padding: '42px var(--section-horizontal-padding, 132px)',
+        ...style,
       }}
     >
       {/* Background Subtle Orange Ambient Discs */}
