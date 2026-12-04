@@ -2,11 +2,11 @@ export const footerData = {
   company: {
     title: 'Company',
     links: [
-      { label: 'About Us', route: 'how-it-works' },
-      { label: 'Our Vision', route: 'quality' },
-      { label: 'Our Mission', route: 'services' },
+      { label: 'About Us', route: 'about' },
+      { label: 'Our Vision', route: 'about' },
+      { label: 'Our Mission', route: 'about' },
       { label: 'Leadership', route: 'why-choose-us' },
-      { label: 'Careers', route: 'trusted-businesses' },
+      { label: 'Careers & Culture', route: 'careers' },
       { label: 'Contact Us', route: 'contact' },
     ],
   },

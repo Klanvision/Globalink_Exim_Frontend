@@ -165,15 +165,34 @@ export const Home = ({ onNavigate }) => {
       <div className="page-viewport" style={{ paddingBottom: 0, minHeight: 'unset' }}>
         {/* 1. Shared Navigation Header */}
         <Header
-          onTrackClick={() => onNavigate('track-shipment')}
-          onQuoteClick={() => openModal('quote')}
+          onTrackClick={() => (onNavigate ? onNavigate('track-shipment') : openModal('track'))}
+          onQuoteClick={() => (onNavigate ? onNavigate('get-a-quote') : openModal('quote'))}
           currentRoute="home"
           onNavigate={(route) => {
             if (route === 'track-shipment' || route === 'track-cargo' || route === 'tracking') {
-              onNavigate('track-shipment');
+              if (onNavigate) onNavigate('track-shipment');
               return;
             }
-            if (route === 'trusted-businesses' || route === 'testimonials') {
+            if (route === 'get-a-quote' || route === 'quote') {
+              if (onNavigate) onNavigate('get-a-quote');
+            } else if (
+              route === 'customer-login' ||
+              route === 'client-access' ||
+              route === 'customer' ||
+              route === 'portals-login' ||
+              route === 'portal-login' ||
+              route === 'portal-logins' ||
+              route === 'portals' ||
+              route === 'portal' ||
+              route === 'partner-login' ||
+              route === 'agent-login' ||
+              route === 'employee-login' ||
+              route === 'admin-login' ||
+              route === 'vendor-login' ||
+              route === 'secure-login'
+            ) {
+              if (onNavigate) onNavigate(route);
+            } else if (route === 'trusted-businesses' || route === 'testimonials') {
               scrollToSection('trusted-businesses-section');
             } else if (route === 'business-global' || route === 'cta') {
               scrollToSection('business-global-cta');
@@ -204,7 +223,11 @@ export const Home = ({ onNavigate }) => {
             } else if (route === 'products' || route === 'portfolio') {
               scrollToSection('global-portfolio-section');
             } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (onNavigate) {
+                onNavigate(route);
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
             }
           }}
         />
@@ -216,7 +239,7 @@ export const Home = ({ onNavigate }) => {
         onExploreProducts={() => scrollToSection('products-section')}
         onSearch={(id) => openModal('track')}
         onNavigate={onNavigate}
-        onQuote={() => openModal('quote')}
+        onQuote={() => (onNavigate ? onNavigate('get-a-quote') : openModal('quote'))}
         onTrack={(id) => openModal('track')}
       />
 
@@ -230,14 +253,14 @@ export const Home = ({ onNavigate }) => {
           maxWidth: '100vw',
           boxSizing: 'border-box',
           margin: '0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 18%, #FFFDF9 50%, #FFFFFF 82%, #F8FAFC 100%)',
           backgroundImage: 'radial-gradient(rgba(249, 115, 22, 0.08) 1px, transparent 1px)',
           backgroundSize: '24px 24px',
           color: '#0F172A',
           overflow: 'hidden',
           borderTop: '1px solid rgba(226, 232, 240, 0.9)',
-          borderBottom: '1px solid rgba(226, 232, 240, 0.9)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Ambient Top Radiant Lighting Aura */}
@@ -434,14 +457,12 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
           color: '#0F172A',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)'
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -658,13 +679,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF9F2 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -781,13 +800,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -903,13 +920,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF9F2 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1034,13 +1049,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1152,13 +1165,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF9F2 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1289,13 +1300,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1421,13 +1430,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF9F2 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1561,13 +1568,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Eyebrow Pill */}
@@ -1643,13 +1648,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1739,13 +1742,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF8F0 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1832,13 +1833,11 @@ export const Home = ({ onNavigate }) => {
           width: '100%',
           maxWidth: '100%',
           boxSizing: 'border-box',
-          margin: '0 0 28px 0',
-          padding: '42px var(--section-horizontal-padding, 132px) 36px var(--section-horizontal-padding, 132px)',
+          margin: '0',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
           background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 50%, #FFF9F2 100%)',
-          borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 111, 0, 0.16)',
-          boxShadow: '0 6px 24px rgba(255, 111, 0, 0.06)',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
         }}
       >
         {/* Top Eyebrow Pill */}
@@ -1916,6 +1915,14 @@ export const Home = ({ onNavigate }) => {
 
       {/* 20. Business Global CTA Section (Screen 15) */}
       <BusinessGlobalCTA
+        style={{
+          margin: '0',
+          borderRadius: '0',
+          border: 'none',
+          borderBottom: '1px solid rgba(255, 111, 0, 0.16)',
+          boxShadow: 'none',
+          padding: '48px var(--section-horizontal-padding, 132px) 44px var(--section-horizontal-padding, 132px)',
+        }}
         onQuoteClick={() => openModal('quote')}
         onTradeClick={() => openModal('quote')}
         onPartnerClick={() => openModal('quote')}
